@@ -70,7 +70,7 @@ window.BM.register({
       "type": "pdf",
       "title": "1강 강의자료 PDF",
       "meta": "13쪽 · 5.0MB",
-      "href": "assets/docs/lecture1-slides.pdf?v=white1",
+      "href": "assets/docs/lecture1-slides.pdf?v=white2",
       "download": "AI에이전트_비즈니스모델_1강_강의자료.pdf",
       "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
@@ -154,7 +154,7 @@ window.BM.register({
       "eyebrow": "6-LECTURE ROADMAP",
       "title": "6강 시리즈 전체 로드맵",
       "lead": "",
-      "text": "6-LECTURE ROADMAP 6강 시리즈 전체 로드맵 01 AI 에이전트 시대와 1인 · 소규모 BM의 변화 챗봇 vs 에이전트 구조 낮아진 진입장벽 · 레버리지 1강 02 시장 · 고객 검증 자동화 페르소나 분석 · 경쟁사 조사 가설 → 테스트 LECTURE 02 03 수익 모델 & 유닛 이코노믹스 설계 린 캔버스 · 가격 책정 CAC/LTV · 공헌이익 LECTURE 03 04 운영 워크플로우 & 사례 해부 업무 분장 · 프롬프트 체크리스트 · 설계 사례 LECTURE 04 05 BM 스토리텔링 & IR 검증 데이터 → 투자 논리 투자자 · 심사용 IR LECTURE 05 06 실전 워크숍 — 내 아이템으로 BM 완성 종합 점검 실행 로드맵 LECTURE 06 총 60분 한 강에 10분씩, 여섯 번이면 내 사업의 설계도가 손에 남습니다",
+      "text": "6-LECTURE ROADMAP 6강 시리즈 전체 로드맵 01 AI 에이전트 시대와 1인 · 소규모 BM의 변화 챗봇 vs 에이전트 구조 낮아진 진입장벽 · 레버리지 1강 02 시장 · 고객 검증 자동화 페르소나 분석 · 경쟁사 조사 가설 → 테스트 LECTURE 02 03 수익 모델 & 유닛 이코노믹스 설계 린 캔버스 · 가격 책정 CAC/LTV · 공헌이익 LECTURE 03 04 운영 워크플로우 & 사례 해부 업무 분장 · 프롬프트 체크리스트 · 설계 사례 LECTURE 04 05 BM 스토리텔링 & IR 검증 데이터 → 투자 논리 투자자 · 심사용 IR LECTURE 05 06 실전 워크숍 — 내 아이템으로 BM 완성 종합 점검 실행 로드맵 LECTURE 06 KAIST 최명재 교수",
       "start": 74.93,
       "end": 129.32
     },

@@ -627,8 +627,9 @@
     }
     return t < slides[0].start ? 1 : slides[slides.length - 1].n;
   }
-  function slideSrc(lec, n) { return "assets/slides/lecture" + lec.no + "/s" + pad(n) + ".webp?v=white1"; }
-  function thumbSrc(lec, n) { return "assets/thumbs/lecture" + lec.no + "/s" + pad(n) + ".webp?v=white1"; }
+  function assetVer(lec, n) { return (lec.no === 1 && n === 3) ? "white2" : "white1"; }
+  function slideSrc(lec, n) { return "assets/slides/lecture" + lec.no + "/s" + pad(n) + ".webp?v=" + assetVer(lec, n); }
+  function thumbSrc(lec, n) { return "assets/thumbs/lecture" + lec.no + "/s" + pad(n) + ".webp?v=" + assetVer(lec, n); }
 
   function teardownViewer() {
     if (viewer) {
