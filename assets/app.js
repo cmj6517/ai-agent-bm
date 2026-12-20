@@ -1,8 +1,8 @@
 /* =====================================================================
-   AI 에이전트로 비즈니스 모델 만들기 — 1~10강 강의 포털 · app.js
+   AI 에이전트로 비즈니스 모델 만들기 — 1~20강 강의 포털 · app.js
    - data/course.js (window.BM.lectures) 렌더링
-   - Part 1 (1~6강 기초) / Part 2 (7~10강 심화) — 전 강의 화이트 KAIST
-   - 해시 라우팅: #home / #lec1..#lec10 / #lec1-s03 / #materials
+   - Part 1 (1~6강 기초) / Part 2 (7~10강 심화) / Part 3 (11~15강 성장·수익화) / Part 4 (16~20강 확장·거버넌스·완결) — 전 강의 화이트 KAIST
+   - 해시 라우팅: #home / #lec1..#lec20 / #lec1-s03 / #materials
    - 슬라이드 이미지 뷰어: 01~14 칩 · ←/→ 키보드 · 터치 스와이프 · 전체 장 모달 · 검색 점프
    - 아나운서 MP3 커스텀 플레이어: 재생/일시정지 · 배속 · 탐색 바 · 슬라이드 타이밍 연동
    - 강의별 핵심 요약 · 실습 워크시트(localStorage 자동 저장 · 복사 · 초기화 · BEP 계산)
@@ -16,8 +16,22 @@
   LECTURES.forEach(function (l) { byId[l.id] = l; });
   var TOTAL_SLIDES = LECTURES.reduce(function (s, l) { return s + l.pages; }, 0);
   var TOTAL_SEC = LECTURES.reduce(function (s, l) { return s + l.durationSec; }, 0);
-  var TONE = { 1: "mint", 2: "cyan", 3: "amber", 4: "violet", 5: "rose", 6: "mint", 7: "kaist", 8: "teal", 9: "indigo", 10: "gold" };
-  function partOf(lec) { return lec.part || (lec.no <= 6 ? 1 : 2); }
+  var TONE = {
+    1: "mint", 2: "cyan", 3: "amber", 4: "violet", 5: "rose", 6: "mint", 7: "kaist", 8: "teal", 9: "indigo", 10: "gold",
+    11: "kaist", 12: "teal", 13: "indigo", 14: "gold", 15: "amber", 16: "violet", 17: "rose", 18: "teal", 19: "indigo", 20: "gold"
+  };
+  function partOf(lec) { return lec.part || (lec.no <= 6 ? 1 : lec.no <= 10 ? 2 : lec.no <= 15 ? 3 : 4); }
+  var PART_META = {
+    1: { label: "PART 1 · 기초", short: "기초",
+         desc: "한 강 약 10분 · 슬라이드 {pages}장 · BM 기초부터 검증·유닛 이코노믹스·운영·IR·워크숍까지. 화이트 KAIST 톤 슬라이드이며, 카드를 누르면 강의 뷰어가 열립니다." },
+    2: { label: "PART 2 · 심화", short: "심화",
+         desc: "한 강 약 20분 · 슬라이드 {pages}장 · JTBD·프롬프트·멀티 에이전트 편제·노코드 자동화 실전. Part 1과 같은 화이트 KAIST 톤 슬라이드입니다." },
+    3: { label: "PART 3 · 성장·수익화", short: "성장·수익화",
+         desc: "한 강 약 20분 · 슬라이드 {pages}장 · AI 마케팅·세일즈 CRM·CS·리텐션·데이터 대시보드·가격과 B2B 계약. 화이트 KAIST 톤 슬라이드입니다." },
+    4: { label: "PART 4 · 확장·거버넌스", short: "확장·거버넌스·완결",
+         desc: "한 강 약 20분 · 슬라이드 {pages}장 · 보안·법규 거버넌스·AI 비용·팀 빌딩·투자유치·글로벌·최종 캡스톤. 화이트 KAIST 톤 슬라이드입니다." }
+  };
+  function partMeta(part) { return PART_META[part] || PART_META[1]; }
   function partStats(part) {
     var list = LECTURES.filter(function (l) { return partOf(l) === part; });
     return {
@@ -134,17 +148,14 @@
 
   function sideLecturesHtml() {
     var p = loadProgress();
-    var parts = [
-      { part: 1, label: 'PART 1 · 화이트 KAIST' },
-      { part: 2, label: 'PART 2 · 화이트 KAIST' }
-    ];
+    var parts = [1, 2, 3, 4];
     var out = [];
-    parts.forEach(function (pt, pi) {
-      var list = LECTURES.filter(function (l) { return partOf(l) === pt.part; });
+    parts.forEach(function (pn, pi) {
+      var list = LECTURES.filter(function (l) { return partOf(l) === pn; });
       if (!list.length) return;
-      var st = partStats(pt.part);
+      var st = partStats(pn);
       out.push((pi ? '<div class="side-part-sep" aria-hidden="true"></div>' : '') +
-        '<div class="side-part"><span class="side-part-k">' + pt.label + '</span><span class="side-part-n">' + st.from + '~' + st.to + '강 · ' + st.pages + '장</span></div>');
+        '<div class="side-part"><span class="side-part-k">' + partMeta(pn).label + '</span><span class="side-part-n">' + st.from + '~' + st.to + '강 · ' + st.pages + '장</span></div>');
       list.forEach(function (lec) {
         var seen = countViewed(p, lec);
         var done = seen >= lec.pages;
@@ -235,7 +246,7 @@
     var snip = raw.slice(start, end).replace(/\s+/g, " ").trim();
     return (start > 0 ? "… " : "") + markText(esc(snip), terms) + (end < raw.length ? " …" : "");
   }
-  var SEARCH_HINTS = ["손익분기점", "공헌이익", "프롬프트 4요소", "JTBD", "할루시네이션", "오버헤드", "n8n", "레드팀", "승인 게이트", "30일 로드맵"];
+  var SEARCH_HINTS = ["손익분기점", "JTBD", "프롬프트 4요소", "n8n", "Van Westendorp", "AI 기본법", "청산우선권", "캡스톤"];
   var searchInput, searchPanel, searchClear;
 
   function hideSearchPanel() {
@@ -252,7 +263,7 @@
     searchClear.hidden = !q;
     var terms = termsOf(q);
     if (!terms.length) {
-      searchPanel.innerHTML = '<div class="sr-hint"><div class="sr-hint-title">키워드로 10강 전체(슬라이드 ' + TOTAL_SLIDES + '장)를 검색합니다 — 슬라이드 제목 · 핵심어 · 본문 기준</div>' +
+      searchPanel.innerHTML = '<div class="sr-hint"><div class="sr-hint-title">키워드로 ' + LECTURES.length + '강 전체(슬라이드 ' + TOTAL_SLIDES + '장)를 검색합니다 — 슬라이드 제목 · 핵심어 · 본문 기준</div>' +
         '<div class="sr-chips">' + SEARCH_HINTS.map(function (c) { return '<button type="button" class="sr-chip" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join("") + '</div></div>';
       showSearchPanel();
       return;
@@ -266,7 +277,7 @@
       return at - bt || a.lec.no - b.lec.no || a.slide.n - b.slide.n;
     });
     if (!results.length) {
-      searchPanel.innerHTML = '<div class="sr-empty">‘' + esc(q) + '’에 해당하는 내용을 찾지 못했습니다.<br>다른 키워드로 검색해 보세요. 예: 손익분기점, JTBD, n8n</div>';
+      searchPanel.innerHTML = '<div class="sr-empty">‘' + esc(q) + '’에 해당하는 내용을 찾지 못했습니다.<br>다른 키워드로 검색해 보세요. 예: 손익분기점, JTBD, Van Westendorp</div>';
       showSearchPanel();
       return;
     }
@@ -302,7 +313,17 @@
     { no: "07", lecNo: 7, lec: "7강", title: "JTBD 문장 · 세그먼트", q: "고객이 구매 직전 어떤 상황에 있는가", out: "JTBD 문장 3개 · 트리거·장벽 표 · WTP 한 줄" },
     { no: "08", lecNo: 8, lec: "8강", title: "시스템 프롬프트 · 맥락 3층", q: "지시문과 근거가 업무가 되는가", out: "시스템 프롬프트 1개 · 검증 기준 3줄 · 평가 루브릭" },
     { no: "09", lecNo: 9, lec: "9강", title: "멀티 에이전트 편제도", q: "역할을 나눠 검수와 게이트를 거는가", out: "편제도 1장 · 역할별 지시문 · 승인 게이트 2곳" },
-    { no: "10", lecNo: 10, lec: "10강", title: "4단계 자동화 설계서", q: "실제 도구에서 승인·로그와 함께 도는가", out: "도구 선택 기준표 · 4단계 설계서 · 배포 체크리스트" }
+    { no: "10", lecNo: 10, lec: "10강", title: "4단계 자동화 설계서", q: "실제 도구에서 승인·로그와 함께 도는가", out: "도구 선택 기준표 · 4단계 설계서 · 배포 체크리스트" },
+    { no: "11", lecNo: 11, lec: "11강", title: "리드 제너레이션 설계서", q: "고객이 오기 전 입구를 설계했는가", out: "ICP 카드 · 리드 스코어표 · 퍼널·실험 설계 · 단위 경제표" },
+    { no: "12", lecNo: 12, lec: "12강", title: "세일즈 파이프라인·CRM", q: "리드가 계약까지 같은 조건으로 흐르는가", out: "파이프라인 정의서 · 승인 게이트 규칙 · 시퀀스·이탈 점수표 · 승률·ACV·예측표" },
+    { no: "13", lecNo: 13, lec: "13강", title: "CS·리텐션 운영", q: "출시 이후 운영이 숫자로 굴러가는가", out: "티어·가드레일 정책표 · 이탈 점수표 · 주간 운영 지표표 · 파일럿 계획" },
+    { no: "14", lecNo: 14, lec: "14강", title: "지표 대시보드", q: "지표가 의사결정을 바꾸는가", out: "지표 정의서 · 자동 주간 리포트 · 북극성 드라이버 트리 · 단위경제성 표" },
+    { no: "15", lecNo: 15, lec: "15강", title: "가격·B2B 계약", q: "가치에 가격을 붙이고 조달을 통과하는가", out: "가격 포인트 시트 · 3-티어 패키지표 · 조달·SLA 체크리스트 · 할인 가드레일표" },
+    { no: "16", lecNo: 16, lec: "16강", title: "AI 거버넌스", q: "신뢰를 증적과 통제로 남기는가", out: "규제 지도·의무 표 · 위험 기대손실표 · 권한·로그 설계서 · 사고 대응 플레이북" },
+    { no: "17", lecNo: 17, lec: "17강", title: "AI 비용·인프라", q: "같은 호출을 더 싸고 안정적으로 돌리는가", out: "호출당 단가표 · 최적화 레버표 · 단위비용 대시보드 · 폴백·예산 규칙" },
+    { no: "18", lecNo: 18, lec: "18강", title: "AI 팀 빌딩·조직", q: "사람과 에이전트가 규칙으로 움직이는가", out: "하이브리드 조직도 · RACI·승인 게이트표 · 온보딩 플레이북 · 품질 KPI·보상·채용 계획" },
+    { no: "19", lecNo: 19, lec: "19강", title: "투자유치·글로벌", q: "지표와 증거로 라운드를 만드는가", out: "밸류에이션·지표 시트 · 투자 파이프라인·데이터룸 · 희석·텀시트 시뮬레이션 · 글로벌 진출 90일 플랜" },
+    { no: "20", lecNo: 20, lec: "20강", title: "최종 캡스톤", q: "20강을 하나의 설계도와 90일로 묶는가", out: "최종 BM 아키텍처 9블록 · 90일 KPI 9종·게이트 3개 · 90일 로드맵·예산 3.0억 · 지속 개선 루프 플레이북" }
   ];
 
   function lcCardHtml(lec) {
@@ -311,8 +332,8 @@
     var pct = lec.pages ? Math.round(seen / lec.pages * 100) : 0;
     var done = seen >= lec.pages;
     var wsFlag = wsHasContent(lec.id);
-    return '<a class="lc-card tone-' + tone(lec.no) + (partOf(lec) === 2 ? ' lc-card-p2' : '') + '" href="#' + lec.id + '" data-no="' + pad(lec.no) + '">' +
-      '<div class="lc-top"><span class="lc-no">LECTURE ' + pad(lec.no) + (partOf(lec) === 2 ? ' · PART 2' : ' · PART 1') + '</span><span class="lc-dur">' + esc(lec.duration) + '</span></div>' +
+    return '<a class="lc-card tone-' + tone(lec.no) + (partOf(lec) >= 2 ? ' lc-card-p2' : '') + '" href="#' + lec.id + '" data-no="' + pad(lec.no) + '">' +
+      '<div class="lc-top"><span class="lc-no">LECTURE ' + pad(lec.no) + ' · PART ' + partOf(lec) + '</span><span class="lc-dur">' + esc(lec.duration) + '</span></div>' +
       '<div class="lc-title">' + lec.cardTitle + '</div>' +
       '<div class="lc-tag">' + esc(lec.tag) + '</div>' +
       '<div class="lc-sub">' + esc(lec.subtitle) + '</div>' +
@@ -333,13 +354,18 @@
     var primaryHref = lastLec ? "#" + lastLec.id + "-s" + pad(lastN) : "#lec1";
     var primaryLabel = lastLec ? "이어서 보기 · " + lastLec.label + " " + pad(lastN) + "장 →" : "1강부터 보기 →";
 
-    var p1 = partStats(1), p2 = partStats(2);
-    var cards1 = LECTURES.filter(function (l) { return partOf(l) === 1; }).map(lcCardHtml).join("");
-    var cards2 = LECTURES.filter(function (l) { return partOf(l) === 2; }).map(lcCardHtml).join("");
+    var partSections = [1, 2, 3, 4].map(function (pn) {
+      var st = partStats(pn);
+      var cards = LECTURES.filter(function (l) { return partOf(l) === pn; }).map(lcCardHtml).join("");
+      var meta = partMeta(pn);
+      return '<div class="sec-head"><div><span class="sec-kicker">CURRICULUM · PART ' + pn + '</span><h2>Part ' + pn + ' — ' + st.from + '~' + st.to + '강 ' + meta.short + ' · 화이트 KAIST</h2></div>' +
+        '<p>' + meta.desc.replace('{pages}', st.pages) + '</p></div>' +
+      '<div class="lc-grid lc-grid-p' + pn + '">' + cards + '</div>';
+    }).join("");
     var totalMin = Math.round(TOTAL_SEC / 60);
     var totalDur = fmtDurLong(TOTAL_SEC);
     var pkg = PACKAGE.map(function (it) {
-      return '<a class="dl-item tone-' + tone(it.lecNo) + (it.no === "06" || it.no === "10" ? " dl-final" : "") + '" href="#lec' + it.lecNo + '">' +
+      return '<a class="dl-item tone-' + tone(it.lecNo) + (it.no === "06" || it.no === "10" || it.no === "15" || it.no === "20" ? " dl-final" : "") + '" href="#lec' + it.lecNo + '">' +
         '<span class="dl-no">' + it.no + '</span>' +
         '<span class="dl-body"><span class="dl-lec">' + esc(it.lec) + '</span>' +
         '<span class="dl-title" style="display:block">' + esc(it.title) + '</span>' +
@@ -347,14 +373,17 @@
         '<span class="dl-out" style="display:block">' + esc(it.out) + '</span></span>' +
       '</a>';
     }).join("");
+    var dlLead = PACKAGE.map(function (it) {
+      return esc(it.lec) + ' <code>' + esc(it.title) + '</code>';
+    }).join(' → ');
 
     return '' +
     '<section class="hero">' +
       '<div class="hero-copy">' +
         '<span class="eyebrow-pill"><span class="dot"></span>KAIST 창업원 최명재 교수입니다</span>' +
         '<h1>AI 에이전트로<br><span class="grad">비즈니스 모델 만들기</span></h1>' +
-        '<p class="hero-sub">「AI 에이전트로 비즈니스 모델 만들기」 총 10강. Part 1(1~6강 기초)에서 문제 정의부터 IR 한 장, 30일 실행 로드맵까지, Part 2(7~10강 심화)에서 JTBD·프롬프트·멀티 에이전트 편제·노코드 자동화까지 — 화이트 KAIST 슬라이드 ' + TOTAL_SLIDES + '장과 아나운서 음성, 강의별 실습 워크시트.</p>' +
-        '<div class="hero-chips"><span>총 10강 · 약 ' + totalMin + '분 (' + fmtDurLong(TOTAL_SEC).split(' ').slice(0, 2).join(' ') + ')</span><span>슬라이드 ' + TOTAL_SLIDES + '장</span><span>아나운서 음성 ' + totalDur + '</span><span>실습 워크시트 ' + LECTURES.length + '개</span><span>강의자료 PDF ' + LECTURES.length + '종</span></div>' +
+        '<p class="hero-sub">「AI 에이전트로 비즈니스 모델 만들기」 총 ' + LECTURES.length + '강. Part 1(1~6강 기초)에서 문제 정의부터 IR 한 장, 30일 실행 로드맵까지, Part 2(7~10강 심화)에서 JTBD·프롬프트·멀티 에이전트 편제·노코드 자동화까지, Part 3(11~15강 성장·수익화)에서 마케팅·세일즈·CS·지표 대시보드·가격과 계약까지, Part 4(16~20강 확장·거버넌스·완결)에서 보안·AI 비용·조직·투자유치·최종 캡스톤까지 — 화이트 KAIST 슬라이드 ' + TOTAL_SLIDES + '장과 아나운서 음성, 강의별 실습 워크시트.</p>' +
+        '<div class="hero-chips"><span>총 ' + LECTURES.length + '강 · 약 ' + totalMin + '분 (' + fmtDurLong(TOTAL_SEC).split(' ').slice(0, 2).join(' ') + ')</span><span>슬라이드 ' + TOTAL_SLIDES + '장</span><span>아나운서 음성 ' + totalDur + '</span><span>실습 워크시트 ' + LECTURES.length + '개</span><span>강의자료 PDF ' + LECTURES.length + '종</span></div>' +
         '<div class="hero-cta">' +
           '<a class="btn btn-primary" href="' + primaryHref + '">' + primaryLabel + '</a>' +
           '<a class="btn" href="#materials">자료실 보기</a>' +
@@ -368,10 +397,10 @@
       '<div class="hero-art" aria-hidden="true">' +
         '<div class="hero-glow"></div>' +
         '<div class="hero-stack">' +
-          '<figure class="hs-card hs-1"><img src="assets/thumbs/lecture3/s01.webp?v=white1" alt="" loading="lazy"></figure>' +
-          '<figure class="hs-card hs-2 hs-white"><img src="assets/thumbs/lecture7/s01.webp?v=white1" alt="" loading="lazy"></figure>' +
-          '<figure class="hs-card hs-3"><img src="assets/thumbs/lecture1/s01.webp?v=white1" alt="" loading="lazy"></figure>' +
-          '<span class="hs-badge b1"><b>10</b> LECTURES</span>' +
+          '<figure class="hs-card hs-1"><img src="assets/thumbs/lecture3/s01.webp?v=20lec1" alt="" loading="lazy"></figure>' +
+          '<figure class="hs-card hs-2 hs-white"><img src="assets/thumbs/lecture11/s01.webp?v=20lec1" alt="" loading="lazy"></figure>' +
+          '<figure class="hs-card hs-3"><img src="assets/thumbs/lecture1/s01.webp?v=20lec1" alt="" loading="lazy"></figure>' +
+          '<span class="hs-badge b1"><b>' + LECTURES.length + '</b> LECTURES</span>' +
           '<span class="hs-badge b2"><b>' + TOTAL_SLIDES + '</b> SLIDES · ' + fmtMinClock(TOTAL_SEC) + '</span>' +
         '</div>' +
       '</div>' +
@@ -384,24 +413,18 @@
         '<a class="btn btn-primary btn-sm" href="' + primaryHref + '">이어서 보기 →</a>' +
       '</div>' : '') +
 
-    '<div class="sec-head"><div><span class="sec-kicker">CURRICULUM · PART 1</span><h2>Part 1 — ' + p1.from + '~' + p1.to + '강 기초 · 화이트 KAIST</h2></div>' +
-      '<p>한 강 약 10분 · 슬라이드 ' + p1.pages + '장 · BM 기초부터 검증·유닛 이코노믹스·운영·IR·워크숍까지. 화이트 KAIST 톤 슬라이드이며, 카드를 누르면 강의 뷰어가 열립니다.</p></div>' +
-    '<div class="lc-grid lc-grid-p1">' + cards1 + '</div>' +
-
-    '<div class="sec-head"><div><span class="sec-kicker">CURRICULUM · PART 2</span><h2>Part 2 — ' + p2.from + '~' + p2.to + '강 심화 · 화이트 KAIST</h2></div>' +
-      '<p>한 강 약 20분 · 슬라이드 ' + p2.pages + '장 · JTBD·프롬프트·멀티 에이전트 편제·노코드 자동화 실전. Part 1과 같은 화이트 KAIST 톤 슬라이드입니다.</p></div>' +
-    '<div class="lc-grid lc-grid-p2">' + cards2 + '</div>' +
+    partSections +
 
     '<div class="sec-head"><div><span class="sec-kicker">WHAT YOU BUILD</span><h2>이 과정에서 완성하는 것</h2></div>' +
-      '<p>Part 1에서 AI BM 패키지 5종을 거쳐 BM 원페이지와 30일 실행 로드맵을, Part 2에서 자동화 설계 트랙(JTBD → 프롬프트 → 편제도 → 자동화 설계서)을 완성합니다.</p></div>' +
-    '<p class="dl-lead">1강 <code>아이템·병목</code> → 2강 <code>가설·불만</code> → 3강 <code>린 캔버스·BEP</code> → 4강 <code>워크플로우·게이트</code> → 5강 <code>1장 IR</code> → 6강 <code>BM 원페이지·30일 로드맵</code> → 7강 <code>JTBD·세그먼트</code> → 8강 <code>프롬프트·맥락</code> → 9강 <code>멀티 에이전트 편제도</code> → 10강 <code>4단계 자동화 설계서</code></p>' +
+      '<p>Part 1에서 AI BM 패키지 5종을 거쳐 BM 원페이지와 30일 실행 로드맵을, Part 2에서 자동화 설계 트랙(JTBD → 프롬프트 → 편제도 → 자동화 설계서)을 완성합니다. Part 3에서 고객 획득부터 가격·계약까지 수익화 트랙(마케팅 → 세일즈 CRM → CS·리텐션 → 지표 대시보드 → 가격·B2B 계약)을, Part 4에서 보안·비용·조직·투자유치와 20강 최종 캡스톤 90일 실행 로드맵을 완성합니다.</p></div>' +
+    '<p class="dl-lead">' + dlLead + '</p>' +
     '<div class="dl-grid">' + pkg + '</div>' +
 
     '<div class="sec-head"><div><span class="sec-kicker">SHORTCUTS</span><h2>바로가기</h2></div></div>' +
     '<div class="quick-grid">' +
       '<a class="quick-card tone-mint" href="' + primaryHref + '"><span class="qc-label">START</span><span class="qc-title">' + (lastLec ? '지난번 멈춘 곳부터 이어 보기' : '1강부터 차례로 보기') + '</span><span class="qc-desc">슬라이드 · 아나운서 음성 · 강의별 실습 워크시트</span></a>' +
       '<a class="quick-card tone-cyan" href="#materials"><span class="qc-label">MATERIALS</span><span class="qc-title">자료실 — 강의자료 PDF ' + LECTURES.length + '종 · 음성 MP3 ' + LECTURES.length + '종</span><span class="qc-desc">강의자료 PDF 보기·다운로드, 아나운서 음성 바로 듣기</span></a>' +
-      '<a class="quick-card tone-gold" href="#lec10"><span class="qc-label">PART 2 FINAL</span><span class="qc-title">10강 — 노코드·로우코드 자동화 실전</span><span class="qc-desc">4단계 자동화 설계서 · 도구 선택 · 배포 체크리스트</span></a>' +
+      '<a class="quick-card tone-gold" href="#lec20"><span class="qc-label">PART 4 FINAL</span><span class="qc-title">20강 — 최종 캡스톤: 20강 통합 설계 & 90일 실행 로드맵</span><span class="qc-desc">BM 아키텍처 9블록 · 90일 KPI 9종 · 게이트 3개 · 52주 개선 루프</span></a>' +
     '</div>';
   }
 
@@ -450,7 +473,7 @@
       '</div>';
     }).join("");
 
-    return '<section class="ws-sec tone-' + tone(lec.no) + (partOf(lec) === 2 ? ' part2' : '') + '" id="ws-' + lec.id + '" aria-label="' + esc(lec.label) + ' 실습 워크시트">' +
+    return '<section class="ws-sec tone-' + tone(lec.no) + (partOf(lec) >= 2 ? ' part2' : '') + '" id="ws-' + lec.id + '" aria-label="' + esc(lec.label) + ' 실습 워크시트">' +
       '<div class="ws-head">' +
         '<span class="eyebrow-pill"><span class="dot"></span>' + esc(ws.kicker) + '</span>' +
         '<h2>' + esc(ws.title) + '</h2>' +
@@ -501,18 +524,18 @@
     var navHtml = '<nav class="lec-nav" aria-label="강의 이동">' +
       (prev
         ? '<a class="ln-card tone-' + tone(prev.no) + '" href="#' + prev.id + '"><span class="ln-k">← 이전 강의</span><span class="ln-t">' + esc(prev.label + " · " + prev.title) + '</span><span class="ln-d">' + esc(prev.duration) + ' · ' + prev.pages + '장</span></a>'
-        : '<a class="ln-card tone-mint home-link" href="#home"><span class="ln-k">⌂ 과정 개요</span><span class="ln-t">10강 커리큘럼 보기</span><span class="ln-d">진도와 산출물 한눈에</span></a>') +
+        : '<a class="ln-card tone-mint home-link" href="#home"><span class="ln-k">⌂ 과정 개요</span><span class="ln-t">' + LECTURES.length + '강 커리큘럼 보기</span><span class="ln-d">진도와 산출물 한눈에</span></a>') +
       (next
         ? '<a class="ln-card next tone-' + tone(next.no) + '" href="#' + next.id + '"><span class="ln-k">다음 강의 →</span><span class="ln-t">' + esc(next.label + " · " + next.title) + '</span><span class="ln-d">' + esc(next.duration) + ' · ' + next.pages + '장</span></a>'
-        : '<a class="ln-card next tone-gold" href="#materials"><span class="ln-k">완강 · 다음 걸음 →</span><span class="ln-t">강의자료 PDF · 음성 내려받기</span><span class="ln-d">자료실에서 10강 전체 파일 받기</span></a>') +
+        : '<a class="ln-card next tone-gold" href="#materials"><span class="ln-k">완강 · 다음 걸음 →</span><span class="ln-t">강의자료 PDF · 음성 내려받기</span><span class="ln-d">자료실에서 ' + LECTURES.length + '강 전체 파일 받기</span></a>') +
     '</nav>';
 
     return '' +
     '<nav class="crumbs" aria-label="현재 위치"><a href="#home">과정 개요</a><span class="sep">/</span><a href="#' + lec.id + '">' + esc(lec.label) + '</a><span class="sep">/</span><span class="cur">강의 보기</span></nav>' +
 
-    '<header class="lec-hero tone-' + t + (partOf(lec) === 2 ? ' part2' : '') + '" data-no="' + pad(lec.no) + '">' +
+    '<header class="lec-hero tone-' + t + (partOf(lec) >= 2 ? ' part2' : '') + '" data-no="' + pad(lec.no) + '">' +
       '<div class="lh-kick"><span class="eyebrow-pill"><span class="dot"></span>LECTURE ' + pad(lec.no) + ' · 총 ' + LECTURES.length + '강</span>' +
-      '<span class="lh-tag lh-part">' + (partOf(lec) === 2 ? 'PART 2 · 화이트 KAIST' : 'PART 1 · 화이트 KAIST') + '</span>' +
+      '<span class="lh-tag lh-part">PART ' + partOf(lec) + ' · 화이트 KAIST</span>' +
       '<span class="lh-tag">KAIST 창업원 최명재 교수</span><span class="lh-tag">' + esc(lec.tag) + '</span></div>' +
       '<h1>' + esc(lec.title) + '</h1>' +
       '<p class="lec-sub">' + esc(lec.subtitle) + '</p>' +
@@ -530,7 +553,7 @@
       '</div>' +
     '</header>' +
 
-    '<section class="viewer tone-' + t + (partOf(lec) === 2 ? ' part2' : '') + '" id="viewer" aria-label="' + esc(lec.label) + ' 슬라이드 뷰어">' +
+    '<section class="viewer tone-' + t + (partOf(lec) >= 2 ? ' part2' : '') + '" id="viewer" aria-label="' + esc(lec.label) + ' 슬라이드 뷰어">' +
       '<div class="viewer-top">' +
         '<div class="v-nav">' +
           '<button type="button" class="v-btn" data-v="prev" aria-label="이전 장">←</button>' +
@@ -574,7 +597,7 @@
       '<div class="obj-key-grid">' +
         '<div class="ok-card"><div class="ok-title">학습 목표</div><ul class="obj-list">' + objectives + '</ul></div>' +
         '<div class="ok-card"><div class="ok-title">키워드</div><div class="kw-chips">' + keywords + '</div>' +
-          '<p class="ws-tip" style="margin-top:12px">키워드를 누르면 10강 전체에서 관련 장을 찾아 줍니다.</p></div>' +
+          '<p class="ws-tip" style="margin-top:12px">키워드를 누르면 ' + LECTURES.length + '강 전체에서 관련 장을 찾아 줍니다.</p></div>' +
       '</div>' +
     '</section>' +
 
@@ -591,7 +614,7 @@
       var part = partOf(lec);
       if (part !== prevPart) {
         var st = partStats(part);
-        blocks.push('<h2 class="mat-part">Part ' + part + ' — ' + st.from + '~' + st.to + '강 ' + (part === 2 ? '심화' : '기초') + ' · 화이트 KAIST <small>' + st.pages + '장 · ' + fmtDurLong(st.sec) + '</small></h2>');
+        blocks.push('<h2 class="mat-part">Part ' + part + ' — ' + st.from + '~' + st.to + '강 ' + partMeta(part).short + ' · 화이트 KAIST <small>' + st.pages + '장 · ' + fmtDurLong(st.sec) + '</small></h2>');
         prevPart = part;
       }
       var pdf = lec.materials[0], audio = lec.materials[1];
@@ -612,11 +635,11 @@
       '<header class="lec-hero tone-cyan" data-no="">' +
         '<div class="lh-kick"><span class="eyebrow-pill"><span class="dot"></span>MATERIALS · 자료실</span><span class="lh-tag">KAIST 창업원 최명재 교수</span><span class="lh-tag">PDF ' + LECTURES.length + '종 · MP3 ' + LECTURES.length + '종 · 슬라이드 ' + TOTAL_SLIDES + '장</span></div>' +
         '<h1>강의자료 PDF · 강의음성 MP3</h1>' +
-        '<p class="lec-sub">1~10강 강의자료 PDF(슬라이드 ' + TOTAL_SLIDES + '장)와 아나운서 목소리 최종본 강의음성 MP3. 슬라이드 ' + TOTAL_SLIDES + '장은 뷰어에서 빠르게 넘겨 보도록 경량 WebP로도 제공합니다.</p>' +
+        '<p class="lec-sub">1~' + LECTURES.length + '강 강의자료 PDF(슬라이드 ' + TOTAL_SLIDES + '장)와 아나운서 목소리 최종본 강의음성 MP3. 슬라이드 ' + TOTAL_SLIDES + '장은 뷰어에서 빠르게 넘겨 보도록 경량 WebP로도 제공합니다.</p>' +
       '</header>' +
       '<div style="height:18px"></div>' +
       blocks +
-      '<p class="mat-note">※ 강의 영상(MP4, 10종)은 웹 포털 배포 용량을 고려해 포함하지 않았습니다. 슬라이드 ' + TOTAL_SLIDES + '장과 아나운서 음성으로 강의와 같은 내용을 학습할 수 있습니다.</p>';
+      '<p class="mat-note">※ 강의 영상(MP4, ' + LECTURES.length + '종)은 웹 포털 배포 용량을 고려해 포함하지 않았습니다. 슬라이드 ' + TOTAL_SLIDES + '장과 아나운서 음성으로 강의와 같은 내용을 학습할 수 있습니다.</p>';
   }
 
   /* ───────────────────────── 뷰어 (강의 뷰) ───────────────────────── */
@@ -627,7 +650,7 @@
     }
     return t < slides[0].start ? 1 : slides[slides.length - 1].n;
   }
-  function assetVer(lec, n) { return (lec.no === 1 && n === 3) ? "white2" : "white1"; }
+  function assetVer(lec, n) { return "20lec1"; }
   function slideSrc(lec, n) { return "assets/slides/lecture" + lec.no + "/s" + pad(n) + ".webp?v=" + assetVer(lec, n); }
   function thumbSrc(lec, n) { return "assets/thumbs/lecture" + lec.no + "/s" + pad(n) + ".webp?v=" + assetVer(lec, n); }
 
@@ -1229,7 +1252,7 @@
       state.view = "home"; state.lecId = null;
       els.view.innerHTML = renderHome();
       els.view.setAttribute("data-view", "home");
-      document.title = "AI 에이전트로 비즈니스 모델 만들기 · 10강 강의 포털 | KAIST 창업원 최명재 교수";
+      document.title = "AI 에이전트로 비즈니스 모델 만들기 · " + LECTURES.length + "강 강의 포털 | KAIST 창업원 최명재 교수";
     }
     renderSidebarAll();
     window.scrollTo({ top: 0, behavior: "instant" });

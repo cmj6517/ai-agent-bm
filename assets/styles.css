@@ -1,7 +1,7 @@
 /* =====================================================================
-   AI 에이전트로 비즈니스 모델 만들기 — 1~10강 강의 포털
+   AI 에이전트로 비즈니스 모델 만들기 — 1~20강 강의 포털
    KAIST 창업원 · 최명재 교수
-   Part 1 (1~6강 기초) / Part 2 (7~10강 심화) — 전 강의 화이트 KAIST
+   Part 1 (1~6강 기초) / Part 2 (7~10강 심화) / Part 3 (11~15강 성장·수익화) / Part 4 (16~20강 확장·거버넌스·완결) — 전 강의 화이트 KAIST
    화이트 KAIST(기본 라이트) / 다크 테마 토글 · 반응형(1440 / 375)
    ===================================================================== */
 
@@ -500,7 +500,7 @@ html[data-theme="light"] .hs-badge { background: rgba(16, 24, 39, .88); }
   background: linear-gradient(90deg, #0072ce 0%, #14b8a6 100%);
   opacity: .9;
 }
-.lc-grid-p2 { margin-top: 2px; }
+.lc-grid-p2, .lc-grid-p3, .lc-grid-p4 { margin-top: 2px; }
 .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .lc-no { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--tone); }
 .lc-dur { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); }
