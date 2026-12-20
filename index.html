@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 에이전트로 비즈니스 모델 만들기 · 10강 강의 포털 | KAIST 창업원 최명재 교수</title>
-<meta name="description" content="KAIST 창업원 최명재 교수 「AI 에이전트로 비즈니스 모델 만들기」 1~10강 강의 포털. Part 1(1~6강 기초)과 Part 2(7~10강 심화·화이트 KAIST), 슬라이드 170장, 아나운서 음성, 강의별 핵심 요약과 실습 워크시트를 한 곳에서.">
+<meta name="description" content="KAIST 창업원 최명재 교수 「AI 에이전트로 비즈니스 모델 만들기」 1~10강 강의 포털. Part 1(1~6강 기초)과 Part 2(7~10강 심화) — 전 강의 화이트 KAIST 슬라이드 170장, 아나운서 음성, 강의별 핵심 요약과 실습 워크시트를 한 곳에서.">
 <meta name="author" content="KAIST 창업원 최명재 교수">
-<meta name="theme-color" content="#070b14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235fe3b6'/%3E%3Cstop offset='1' stop-color='%235cc8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Crect x='7' y='7' width='50' height='50' rx='12' fill='url(%23g)'/%3E%3Ctext x='32' y='41.5' font-size='26' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%23070b14'%3EAI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23004191'/%3E%3Cstop offset='1' stop-color='%230099DC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-size='27' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%23FFFFFF'%3EAI%3C/text%3E%3C/svg%3E">
 <script>
-  /* 테마를 첫 페인트 전에 적용해 깜빡임을 막습니다. */
+  /* 테마를 첫 페인트 전에 적용해 깜빡임을 막습니다. 기본은 화이트(라이트) 모드이며, 이전 다크 키는 무시하고 새 키로 저장합니다. */
   (function () {
     try {
-      var t = localStorage.getItem("ai-agent-bm.theme");
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
+      var t = localStorage.getItem("ai-agent-bm.theme.v2");
+      document.documentElement.setAttribute("data-theme", (t === "dark") ? "dark" : "light");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
   })();
 </script>
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=white1">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -106,7 +108,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="f-brand"><span class="brand-mark small" aria-hidden="true">AI</span><span>KAIST 창업원 최명재 교수 — 「AI 에이전트로 비즈니스 모델 만들기」 1~10강 강의 포털</span></div>
-        <div class="f-meta">슬라이드 170장 · 강의음성 10종(아나운서 목소리 최종본) · 강의자료 PDF 10종 · 학습 기록은 이 브라우저에만 저장됩니다</div>
+        <div class="f-meta">화이트 KAIST 슬라이드 170장 · 강의음성 10종(아나운서 목소리 최종본) · 강의자료 PDF 10종 · 학습 기록은 이 브라우저에만 저장됩니다</div>
       </div>
     </footer>
   </div>
@@ -119,7 +121,7 @@
   <div class="noscript">이 페이지는 강의 슬라이드와 워크시트를 표시하기 위해 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요.</div>
 </noscript>
 
-<script src="data/course.js"></script>
-<script src="assets/app.js"></script>
+<script src="data/course.js?v=white1"></script>
+<script src="assets/app.js?v=white1"></script>
 </body>
 </html>

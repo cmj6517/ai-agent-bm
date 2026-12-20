@@ -1,8 +1,9 @@
 /* =====================================================================
    AI 에이전트로 비즈니스 모델 만들기 — 10강 강의 포털 데이터
    KAIST 창업원 최명재 교수 · 총 10강 / 170 슬라이드
-   - Part 1 (1~6강 기초): 다크 덱 · 슬라이드 79장
-   - Part 2 (7~10강 심화·화이트 KAIST): 화이트 KAIST 덱 · 슬라이드 91장
+   - Part 1 (1~6강 기초): 화이트 KAIST 덱 · 슬라이드 79장
+   - Part 2 (7~10강 심화): 화이트 KAIST 덱 · 슬라이드 91장
+   - 전 강의(1~10강) 화이트 KAIST 톤 · 우측 상단 KAIST 로고
    - 슬라이드 이미지: assets/slides/lectureN/sNN.webp (PDF에서 렌더링, 1440×810)
    - 음성: assets/docs/lectureN-audio.mp3 (아나운서 목소리 최종본)
    - 슬라이드 start/end(초): timing.json 기준 (음성-슬라이드 연동)
@@ -68,10 +69,10 @@ window.BM.register({
     {
       "type": "pdf",
       "title": "1강 강의자료 PDF",
-      "meta": "13쪽 · 5.6MB",
-      "href": "assets/docs/lecture1-slides.pdf",
+      "meta": "13쪽 · 5.0MB",
+      "href": "assets/docs/lecture1-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_1강_강의자료.pdf",
-      "note": "강의 슬라이드 원본과 같은 16:9 PDF"
+      "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
     {
       "type": "audio",
@@ -305,10 +306,10 @@ window.BM.register({
     {
       "type": "pdf",
       "title": "2강 강의자료 PDF",
-      "meta": "14쪽 · 6.0MB",
-      "href": "assets/docs/lecture2-slides.pdf",
+      "meta": "14쪽 · 5.4MB",
+      "href": "assets/docs/lecture2-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_2강_강의자료.pdf",
-      "note": "강의 슬라이드 원본과 같은 16:9 PDF"
+      "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
     {
       "type": "audio",
@@ -559,10 +560,10 @@ window.BM.register({
     {
       "type": "pdf",
       "title": "3강 강의자료 PDF",
-      "meta": "13쪽 · 5.2MB",
-      "href": "assets/docs/lecture3-slides.pdf",
+      "meta": "13쪽 · 4.9MB",
+      "href": "assets/docs/lecture3-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_3강_강의자료.pdf",
-      "note": "강의 슬라이드 원본과 같은 16:9 PDF"
+      "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
     {
       "type": "audio",
@@ -814,10 +815,10 @@ window.BM.register({
     {
       "type": "pdf",
       "title": "4강 강의자료 PDF",
-      "meta": "13쪽 · 5.4MB",
-      "href": "assets/docs/lecture4-slides.pdf",
+      "meta": "13쪽 · 5.1MB",
+      "href": "assets/docs/lecture4-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_4강_강의자료.pdf",
-      "note": "강의 슬라이드 원본과 같은 16:9 PDF"
+      "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
     {
       "type": "audio",
@@ -1082,10 +1083,10 @@ window.BM.register({
     {
       "type": "pdf",
       "title": "5강 강의자료 PDF",
-      "meta": "13쪽 · 5.9MB",
-      "href": "assets/docs/lecture5-slides.pdf",
+      "meta": "13쪽 · 5.7MB",
+      "href": "assets/docs/lecture5-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_5강_강의자료.pdf",
-      "note": "강의 슬라이드 원본과 같은 16:9 PDF"
+      "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
     {
       "type": "audio",
@@ -1346,10 +1347,10 @@ window.BM.register({
     {
       "type": "pdf",
       "title": "6강 강의자료 PDF",
-      "meta": "13쪽 · 5.6MB",
-      "href": "assets/docs/lecture6-slides.pdf",
+      "meta": "13쪽 · 5.5MB",
+      "href": "assets/docs/lecture6-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_6강_강의자료.pdf",
-      "note": "강의 슬라이드 원본과 같은 16:9 PDF"
+      "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
     {
       "type": "audio",
@@ -1630,7 +1631,7 @@ window.BM.register({
       "type": "pdf",
       "title": "7강 강의자료 PDF",
       "meta": "23쪽 · 9.4MB",
-      "href": "assets/docs/lecture7-slides.pdf",
+      "href": "assets/docs/lecture7-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_7강_강의자료.pdf",
       "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
@@ -1989,7 +1990,7 @@ window.BM.register({
       "type": "pdf",
       "title": "8강 강의자료 PDF",
       "meta": "24쪽 · 10.5MB",
-      "href": "assets/docs/lecture8-slides.pdf",
+      "href": "assets/docs/lecture8-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_8강_강의자료.pdf",
       "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
@@ -2349,7 +2350,7 @@ window.BM.register({
       "type": "pdf",
       "title": "9강 강의자료 PDF",
       "meta": "22쪽 · 8.2MB",
-      "href": "assets/docs/lecture9-slides.pdf",
+      "href": "assets/docs/lecture9-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_9강_강의자료.pdf",
       "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
@@ -2698,7 +2699,7 @@ window.BM.register({
       "type": "pdf",
       "title": "10강 강의자료 PDF",
       "meta": "22쪽 · 8.9MB",
-      "href": "assets/docs/lecture10-slides.pdf",
+      "href": "assets/docs/lecture10-slides.pdf?v=white1",
       "download": "AI에이전트_비즈니스모델_10강_강의자료.pdf",
       "note": "화이트 KAIST 슬라이드 원본과 같은 16:9 PDF"
     },
