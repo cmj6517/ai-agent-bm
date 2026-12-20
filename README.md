@@ -2,8 +2,10 @@
 
 KAIST 창업원 **최명재 교수**의 「AI 에이전트로 비즈니스 모델 만들기」 6강 시리즈를 학생들이 한 곳에서 보고, 찾고, 과제까지 작성할 수 있는 반응형 정적 웹사이트입니다.
 
+- **라이브(현재):** https://cmj6517.github.io/ai-agent-bm/ (GitHub Pages — `main` 브랜치 루트, `main` 푸시 시 자동 반영)
 - **저장소:** https://github.com/cmj6517/ai-agent-bm (public)
 - **작업 사본:** `projects/ai-agent-bm/`
+- **Vercel:** 이 저장소를 Vercel에 Import하면 `https://ai-agent-bm.vercel.app`으로 그대로 프로덕션 배포되는 정적 사이트 구성입니다.
 - **강의 자산:** 아나운서 목소리 최종본(`_아나운서.mp3`) · 강의자료 PDF 79쪽 · 슬라이드 WebP 79장
 
 ## 기능
