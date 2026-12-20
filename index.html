@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 에이전트로 비즈니스 모델 만들기 · 6강 강의 포털 | KAIST 창업원 최명재 교수</title>
+<meta name="description" content="KAIST 창업원 최명재 교수 「AI 에이전트로 비즈니스 모델 만들기」 6강 강의 포털. 슬라이드 79장, 아나운서 음성, 강의별 핵심 요약과 실습 워크시트를 한 곳에서.">
+<meta name="author" content="KAIST 창업원 최명재 교수">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235fe3b6'/%3E%3Cstop offset='1' stop-color='%235cc8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Crect x='7' y='7' width='50' height='50' rx='12' fill='url(%23g)'/%3E%3Ctext x='32' y='41.5' font-size='26' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%23070b14'%3EAI%3C/text%3E%3C/svg%3E">
+<script>
+  /* 테마를 첫 페인트 전에 적용해 깜빡임을 막습니다. */
+  (function () {
+    try {
+      var t = localStorage.getItem("ai-agent-bm.theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app">
+  <!-- ─────────────── 사이드바 (데스크톱) ─────────────── -->
+  <aside class="sidebar" aria-label="과정 목차">
+    <a class="side-brand" href="#home" aria-label="과정 개요로 이동">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span class="brand-tx">
+        <span class="brand-org">KAIST 창업원 최명재 교수</span>
+        <span class="brand-name">AI 에이전트로<br>비즈니스 모델 만들기</span>
+      </span>
+    </a>
+
+    <div class="side-block">
+      <div class="side-label">과정</div>
+      <nav class="side-nav" aria-label="과정 페이지">
+        <a data-nav="home" href="#home"><span class="sn-ico" aria-hidden="true">⌂</span><span>과정 개요</span></a>
+      </nav>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">강의 6강 <span class="side-count">79장</span></div>
+      <nav class="side-nav side-lectures" id="side-lectures" aria-label="강의 선택"></nav>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">자료 · 실습</div>
+      <nav class="side-nav" aria-label="자료실">
+        <a data-nav="materials" href="#materials"><span class="sn-ico" aria-hidden="true">⤓</span><span>자료실 (PDF · 음성)</span></a>
+      </nav>
+    </div>
+
+    <div class="side-progress" id="side-progress"></div>
+
+    <div class="side-foot">슬라이드 79장 · 아나운서 음성 62분 53초</div>
+  </aside>
+
+  <!-- ─────────────── 메인 영역 ─────────────── -->
+  <div class="main-col">
+    <div class="top-wrap" id="top-wrap">
+      <header class="topbar" id="topbar">
+        <a class="top-brand" href="#home" aria-label="과정 개요">
+          <span class="brand-mark small" aria-hidden="true">AI</span>
+          <span class="top-brand-name">AI 에이전트 BM</span>
+        </a>
+        <div class="top-crumb" id="top-crumb">과정 개요</div>
+
+        <div class="search" id="search-root">
+          <span class="search-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <label class="sr-only" for="search-input">강의 키워드 검색</label>
+          <input id="search-input" class="search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="키워드 검색 — 예: 손익분기, 프롬프트 4요소, 레드팀" aria-controls="search-panel" aria-expanded="false">
+          <button class="search-clear" id="search-clear" type="button" hidden aria-label="검색어 지우기">×</button>
+          <div class="search-panel" id="search-panel" hidden></div>
+        </div>
+
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+          <span class="th-sun" aria-hidden="true">☀</span>
+          <span class="th-moon" aria-hidden="true">☾</span>
+        </button>
+      </header>
+
+      <nav class="mobile-tabs" aria-label="빠른 이동">
+        <a data-nav="home" href="#home">개요</a>
+        <a data-nav="lec1" href="#lec1">1강</a>
+        <a data-nav="lec2" href="#lec2">2강</a>
+        <a data-nav="lec3" href="#lec3">3강</a>
+        <a data-nav="lec4" href="#lec4">4강</a>
+        <a data-nav="lec5" href="#lec5">5강</a>
+        <a data-nav="lec6" href="#lec6">6강</a>
+        <a data-nav="materials" href="#materials">자료</a>
+      </nav>
+    </div>
+
+    <main id="main" class="main" tabindex="-1">
+      <div id="view" class="view"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="f-brand"><span class="brand-mark small" aria-hidden="true">AI</span><span>KAIST 창업원 최명재 교수 — 「AI 에이전트로 비즈니스 모델 만들기」 6강 강의 포털</span></div>
+        <div class="f-meta">슬라이드 79장 · 강의음성 6종(아나운서 목소리 최종본) · 강의자료 PDF 6종 · 학습 기록은 이 브라우저에만 저장됩니다</div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 페이지는 강의 슬라이드와 워크시트를 표시하기 위해 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요.</div>
+</noscript>
+
+<script src="data/course.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
