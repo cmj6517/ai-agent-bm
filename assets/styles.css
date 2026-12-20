@@ -1,6 +1,7 @@
 /* =====================================================================
-   AI 에이전트로 비즈니스 모델 만들기 — 6강 강의 포털
+   AI 에이전트로 비즈니스 모델 만들기 — 1~10강 강의 포털
    KAIST 창업원 · 최명재 교수
+   Part 1 (1~6강 기초) / Part 2 (7~10강 심화·화이트 KAIST)
    다크(기본) / 라이트 모던 에디토리얼 테마 · 반응형(1440 / 375)
    ===================================================================== */
 
@@ -36,6 +37,10 @@
   --amber: #f3c777;
   --violet: #b6a0ff;
   --rose: #ff9db0;
+  --kaist: #57a8ff;
+  --teal: #2dd4bf;
+  --indigo: #9aa8ff;
+  --gold: #e6b75c;
   --grad: linear-gradient(100deg, #5fe3b6 0%, #5cc8ff 100%);
   --grad-ink: #04121a;
   --shadow: 0 26px 60px rgba(0, 0, 0, .48);
@@ -72,6 +77,10 @@ html[data-theme="light"] {
   --amber: #b0761b;
   --violet: #6247c9;
   --rose: #c2415e;
+  --kaist: #0072ce;
+  --teal: #0f766e;
+  --indigo: #3b5bdb;
+  --gold: #a16207;
   --grad: linear-gradient(100deg, #0e8f6c 0%, #0b6fb8 100%);
   --grad-ink: #ffffff;
   --shadow: 0 24px 54px rgba(30, 40, 60, .16);
@@ -86,6 +95,11 @@ html[data-theme="light"] {
 .tone-amber  { --tone: var(--amber);  --tone-rgb: 243, 199, 119; }
 .tone-violet { --tone: var(--violet); --tone-rgb: 182, 160, 255; }
 .tone-rose   { --tone: var(--rose);   --tone-rgb: 255, 157, 176; }
+/* Part 2 (7~10강) — 화이트 KAIST 톤 */
+.tone-kaist  { --tone: var(--kaist);  --tone-rgb: 0, 114, 206; }
+.tone-teal   { --tone: var(--teal);   --tone-rgb: 15, 118, 110; }
+.tone-indigo { --tone: var(--indigo); --tone-rgb: 59, 91, 219; }
+.tone-gold   { --tone: var(--gold);   --tone-rgb: 161, 98, 7; }
 
 /* ─────────────── 기본 리셋 ─────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -201,6 +215,14 @@ html[data-theme="light"] .sidebar {
 .sn-sub { font-size: 11px; font-weight: 500; color: var(--faint); font-family: var(--mono); }
 .sn-pct { flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
 .sn-pct.done { color: var(--tone, var(--mint)); font-weight: 700; }
+.side-part {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 6px 8px 2px; font-size: 10.5px; letter-spacing: .06em; color: var(--muted);
+  font-weight: 700;
+}
+.side-part-k { color: var(--text-2); font-family: var(--mono); letter-spacing: .04em; }
+.side-part-n { font-family: var(--mono); font-weight: 500; color: var(--faint); letter-spacing: 0; }
+.side-part-sep { height: 1px; margin: 8px 8px 2px; background: var(--line); }
 
 .side-progress {
   margin-top: auto;
@@ -270,6 +292,7 @@ html[data-theme="light"] .sidebar {
   display: grid; place-items: center;
 }
 .search-clear:hover { color: var(--text); }
+.search-clear[hidden] { display: none; }
 .search-panel {
   position: absolute; top: calc(100% + 10px); right: 0; left: 0;
   min-width: 380px; max-height: min(70vh, 560px); overflow-y: auto;
@@ -427,6 +450,7 @@ html[data-theme="light"] .theme-btn .th-moon { display: none; }
 .hs-badge.b2 { right: -2%; bottom: 8%; }
 .hs-badge.b2 b { color: #5cc8ff; }
 html[data-theme="light"] .hs-badge { background: rgba(16, 24, 39, .88); }
+.hs-card.hs-white { background: #ffffff; border-color: rgba(0, 114, 206, .34); }
 
 /* ── 이어서 보기 ── */
 .resume-bar {
@@ -459,6 +483,13 @@ html[data-theme="light"] .hs-badge { background: rgba(16, 24, 39, .88); }
   color: rgba(var(--tone-rgb), .09); pointer-events: none;
 }
 .lc-card:hover { transform: translateY(-4px); border-color: rgba(var(--tone-rgb), .46); box-shadow: var(--shadow); }
+.lc-card-p2 { border-color: rgba(var(--tone-rgb), .26); }
+.lc-card-p2::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, #0072ce 0%, #14b8a6 100%);
+  opacity: .9;
+}
+.lc-grid-p2 { margin-top: 2px; }
 .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .lc-no { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--tone); }
 .lc-dur { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); }
@@ -531,12 +562,14 @@ html[data-theme="light"] .hs-badge { background: rgba(16, 24, 39, .88); }
 }
 .lh-kick { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .lh-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .09em; color: var(--muted); }
+.lh-tag.lh-part { color: var(--tone); font-weight: 700; }
 .lec-hero h1 { position: relative; z-index: 1; margin: 14px 0 8px; font-size: clamp(24px, 3vw, 36px); font-weight: 850; letter-spacing: -.026em; line-height: 1.22; }
 .lec-sub { position: relative; z-index: 1; font-size: 15px; color: var(--text-2); line-height: 1.7; max-width: 72ch; }
 .lec-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
 .lec-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .lec-meta b { color: var(--text-2); font-weight: 700; }
 .lec-meta .mk { color: var(--tone); font-size: 11px; }
+.lec-meta .ml-k { white-space: nowrap; }
 .lec-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 
 /* ─────────────── 강의 뷰: 뷰어 ─────────────── */
@@ -547,6 +580,20 @@ html[data-theme="light"] .hs-badge { background: rgba(16, 24, 39, .88); }
   box-shadow: var(--shadow-sm);
 }
 .viewer-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+/* Part 2 화이트 KAIST 덱: 흰 슬라이드에 맞춘 무대 */
+.viewer.part2 {
+  background: linear-gradient(180deg, rgba(0, 114, 206, .07), transparent 22%), var(--panel);
+}
+.viewer.part2 .stage-frame {
+  background: #ffffff; border-color: rgba(0, 114, 206, .28);
+  box-shadow: 0 22px 50px rgba(6, 24, 52, .32);
+}
+.viewer.part2 .stage-frame.is-loading::before {
+  background: linear-gradient(110deg, rgba(0, 114, 206, .02) 20%, rgba(0, 114, 206, .08) 40%, rgba(0, 114, 206, .02) 60%);
+  background-size: 220% 100%;
+}
+.viewer.part2 .stage-arrow { border-color: rgba(0, 114, 206, .28); color: #0b3b68; background: rgba(255, 255, 255, .82); }
+.viewer.part2 .stage-arrow:hover { background: #ffffff; }
 .v-nav { display: flex; align-items: center; gap: 6px; flex: none; }
 .v-btn {
   height: 34px; min-width: 34px; padding: 0 11px; border-radius: 10px;
@@ -857,6 +904,11 @@ html[data-theme="light"] .seek-ticks i { background: rgba(18, 34, 60, .28); }
 .mat-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
 .mat-card audio { width: 100%; height: 38px; accent-color: var(--tone); }
 .mat-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.mat-part {
+  margin: 26px 0 12px; font-size: 17px; font-weight: 820; letter-spacing: -.01em;
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+}
+.mat-part small { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
 
 /* ─────────────── 토스트 ─────────────── */
 .toast {
